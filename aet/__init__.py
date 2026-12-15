@@ -1,0 +1,1 @@
+"""Android Evolution Toolkit foundation."""

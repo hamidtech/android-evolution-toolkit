@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "android-evolution-toolkit"
+version = "0.1.0.dev0"
+description = "Local-first Android project analysis and verification toolkit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Hamid Jamali"}]
+dynamic = ["dependencies"]
+
+[project.scripts]
+aet = "aet.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/hamidtech/android-evolution-toolkit"
+
+[tool.setuptools.packages.find]
+include = ["aet*"]
+
+[tool.setuptools.package-data]
+aet = ["schemas/*.schema.json"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
