@@ -11,7 +11,7 @@
 
 Use Python for the foundation, standard-library CLI and filesystem APIs, and bounded dependencies on `jsonschema` and its `referencing` resolver. Both are MIT-licensed and the tested versions support Python 3.11+. The resolver bundles schema lookup locally without enabling egress. Use static HTML with small client-side scripts and the standard-library loopback HTTP server. Pillow provides bounded PNG decoding and comparison. The tested Pillow version is 13.0.0, licensed MIT-CMU. [Pillow releases and metadata](https://pypi.org/project/pillow/) Adopt dependencies after verifying purpose, license, maintenance, compatibility and outbound behavior. [Python argparse](https://docs.python.org/3.12/library/argparse.html) · [Python HTTP server](https://docs.python.org/3.12/library/http.server.html) · [JSON Schema 2020-12](https://json-schema.org/draft/2020-12/) · [jsonschema releases](https://pypi.org/project/jsonschema/#history) · [referencing releases](https://pypi.org/project/referencing/#history)
 
-## Implemented commands
+## Discovery and validation commands
 
 | Command | Contract |
 | --- | --- |
@@ -68,7 +68,7 @@ Schemas in [aet/schemas](../aet/schemas/) use stable URI identifiers for local r
 | trace-graph | Stable node and typed edge records |
 | run-record | Source, tools, config digest, state, errors and referenced artifacts |
 
-Structural validation is implemented. Timestamps use ISO date-time strings with uppercase T and Z or an explicit numeric offset, and standard calendar seconds. Future semantic validation must enforce project membership, unique IDs by identifier, trace DAG and edge types, relative-path confinement, verified device fields, report arithmetic, source consistency and integrity of referenced artifacts.
+The JSON validator checks schema structure. Timestamps use ISO date-time strings with uppercase T and Z or an explicit numeric offset, and standard calendar seconds. Future semantic validation must enforce project membership, unique IDs by identifier, trace DAG and edge types, relative-path confinement, verified device fields, report arithmetic, source consistency and integrity of referenced artifacts.
 
 
 ## Runtime measurements and verification

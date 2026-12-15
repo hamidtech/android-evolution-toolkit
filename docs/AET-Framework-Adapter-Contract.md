@@ -2,13 +2,13 @@
 
 The core selects adapters by stable ID and checks the declared contract version and capabilities. Each adapter owns framework conventions, command construction, evidence decoding and mapping of framework-specific failures to core outcomes. Unknown capabilities return an explicit unsupported outcome.
 
-| Capability | Input | Output | Current status |
+| Capability | Input | Output | CLI entry point or design scope |
 | --- | --- | --- | --- |
-| `discover(root)` | Resolved local checkout | Versioned `Discovery` with relative path observations, confidence and warnings | Native Android conventional discovery implemented |
-| `inventory(project, grants)` | Discovered project, allowed probes, execution context | Modules, build variants, screens, resource links, toolkit markers and evidence | Conventional source inventory implemented. Build variants and screen graph planned |
+| `discover(root)` | Resolved local checkout | Versioned `Discovery` with relative path observations, confidence and warnings | `aet discover` for conventional Native Android layouts |
+| `inventory(project, grants)` | Discovered project, allowed probes, execution context | Modules, build variants, screens, resource links, toolkit markers and evidence | `aet inventory` for conventional source evidence. Build variants and screen graph are design scope |
 | `prerequisites(project, task)` | Project and capability request | Tool versions, availability and missing prerequisites | Planned |
 | `plan_execution(task, target)` | Versioned scenario, variant, device reference, grants and timeout | Tool plan with executable, argument array, working directory and data scope | Planned |
-| `execute(plan, grants)` | Authorized plan and artifact sink | Outcome, exit/truncation status and evidence references | Selected ADB instrumentation with bounded execution implemented |
+| `execute(plan, grants)` | Authorized plan and artifact sink | Outcome, exit/truncation status and evidence references | `aet native-test` for bounded ADB instrumentation |
 | `map_native_change(approved_spec)` | Requirements, tokens, components, acceptance criteria and worktree scope | Native implementation plan, mapped files and verification tasks | Planned |
 
 The [Python contracts](../aet/contracts.py) define the current `DiscoveryAdapter` signature and discovery data. Later capabilities return typed envelopes with observed time, run ID, artifact references, warnings and stable error codes for unsupported, invalid input, unauthorized, timeout, failed dependency or partial collection. Adapters must neither change Git refs nor transmit data directly. Core grants and the integration ports mediate those operations. Discovery works offline and avoids invoking tools.

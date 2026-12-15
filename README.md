@@ -1,41 +1,64 @@
 # Android Evolution Toolkit
 
-AET is a local-first toolkit for examining Android projects, recording evidence, prototyping interactions and preparing controlled changes.
+Android Evolution Toolkit (AET) is a local toolkit for developers and maintainers of existing Android apps. Point it at your app's checkout to inspect how the project is organized, run an evidence-based audit, and review the results in a browser. For UI changes, use a Web Twin to explore an approved interaction flow in HTML and carry the design tokens, states, and acceptance criteria into your native implementation.
 
-## Start locally
+Install AET alongside your app. It works with the project directory you already use and keeps its registry, audit history, and reports in a separate workspace. The first audit works locally with Python and a checkout. ADB is for device workflows, and GitHub CLI is for optional GitHub operations.
 
-Requires Python 3.11 or later. Install from this checkout in a virtual environment. Git enables source revision capture and worktree operations. The device and GitHub commands use ADB and GitHub CLI respectively.
+## Use AET on your project
 
-```sh
-python -m pip install -e .
-aet register demo /path/to/android/checkout
-aet inventory demo
-aet audit demo
-aet history demo
-aet serve
+Use Python 3.11 or later and Git. Replace the example app path with the root of your Android checkout, usually the folder containing `settings.gradle` or `settings.gradle.kts`. `my-app` is the name you want AET to use for the project.
+
+### Windows PowerShell
+
+```powershell
+git clone https://github.com/hamidtech/android-evolution-toolkit.git
+cd android-evolution-toolkit
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\aet.exe register my-app "C:\Projects\My Android App"
+.\.venv\Scripts\aet.exe audit my-app
+.\.venv\Scripts\aet.exe serve
 ```
 
-Open [the local dashboard](http://127.0.0.1:8765/). By default AET keeps its registry and workspaces under `~/.aet`. Set `AET_HOME` or pass `--home` before the subcommand to choose a different registry directory. Use `aet verify-run demo RUN_ID` to verify an audit's artifact hashes. Reports include JSON, Markdown and browsable HTML.
+### macOS and Linux
 
-## Workflows
+```sh
+git clone https://github.com/hamidtech/android-evolution-toolkit.git
+cd android-evolution-toolkit
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/aet register my-app "/path/to/my-android-app"
+.venv/bin/aet audit my-app
+.venv/bin/aet serve
+```
 
-| Workflow | Entry points |
+Open [the local dashboard](http://127.0.0.1:8765/), select **my-app**, and open the latest audit. The report includes the checks run, findings with evidence references, and **Not Measured** entries for checks without evidence. The audit command prints the run ID. By default, find its JSON, Markdown, and HTML files in `~/.aet/workspaces/my-app/history/<run-id>/`.
+
+Use `--workspace PATH` on first registration to place that project's files elsewhere. Use `AET_HOME` or `aet --home PATH …` to select a different registry. Run the same commands with a different project ID and checkout to keep each app's evidence and history separate.
+
+## Use the output in your Android workflow
+
+1. **Understand the checkout.** Run `aet inventory my-app` to inspect module and source signals for Kotlin, Java, Compose, and XML Views. Treat these as file-based observations when the project uses custom source sets or Gradle conventions.
+2. **Review and reproduce findings.** Open the audit and follow its evidence references. Run `aet verify-run my-app <run-id>` to check artifact hashes. Create or link an Issue for changes you decide to pursue.
+3. **Prototype a UI change.** Try `aet twin examples/twin.json twin.html` and open the HTML file. Use `aet twin-test examples/twin.json examples/scenario.json` to check the sample state transitions. Replace the synthetic inputs with your reviewed spec and scenarios. Run `aet twin-handoff SPEC.json` to extract the requirements, tokens, components, and states for your Android change.
+4. **Compare results.** Run a new audit after your native change and review it alongside the earlier run. Use device profiles, instrumentation results, or PNG comparisons to verify the behavior that matters to your app.
+
+These examples use `aet` for brevity. Use the executable path from the install steps when the virtual environment is inactive.
+
+## Optional workflows
+
+| Goal | How to start |
 | --- | --- |
-| Discovery and offline validation | `aet discover PATH`, `aet validate CONTRACT FILE` |
-| Device profiles | `aet device-import demo examples/device-profile.json`, `aet device-coverage demo`, `aet adb-devices`, `aet adb-profile --help` |
-| Web Twin and test fixtures | `aet twin examples/twin.json twin.html`, `aet fixture examples/scenario.json`, `aet twin-test examples/twin.json examples/scenario.json` |
-| Native instrumentation, PNG regression and parity | `aet native-test --help`, `aet visual --help`, `aet parity --help` |
-| Trace, benchmarks and multiple project audits | `aet impact --help`, `aet benchmark-import --help`, `aet pipeline demo`, `aet plan-run examples/plan.json` |
-| GitHub and native worktrees | Register with `--repository OWNER/REPO`. Use `issue-create`, `worktree`, `commit` and `draft-pr` to preview actions. Pass `--apply` for the chosen action and `--push` only when uploading the worktree branch |
-| Optional provider review | `aet provider-review CONFIG PROMPT` previews a bounded transfer of a curated prompt. Explicit `--send` permits it |
+| Profile devices and inspect coverage | Try `aet device-import my-app examples/device-profile.json` and `aet device-coverage my-app`. Use `aet adb-devices` and `aet adb-profile --help` for an authorized device. The example profile is synthetic. |
+| Verify native, visual, or cross-target behavior | Use `aet native-test --help`, `aet visual --help`, and `aet parity --help`. Native tests require instrumentation already installed on the selected device. |
+| Assess change impact or track benchmarks | Use `aet impact --help` and `aet benchmark-import --help`. |
+| Audit several apps | Use `aet pipeline my-app another-app` or adapt [the job plan](examples/plan.json) for `aet plan-run`. |
+| Open Issues and draft PRs | Register with `--repository OWNER/REPO`, authenticate `gh`, and configure Git author identity. Preview `issue-create`, `worktree`, `commit`, or `draft-pr` before using `--apply`. Branch upload requires `--push`. |
+| Review a curated prompt with an external provider | `aet provider-review CONFIG PROMPT` previews the destination and payload digest. Use `--send` to authorize the transfer. |
 
-For GitHub writes, authenticate `gh` for the authorized repository and configure Git author identity. Install native instrumentation on the test device before running `native-test`. The device registry ships with a synthetic candidate profile. The dashboard shows registered projects and audit history. Worktree, device and provider actions run through the CLI.
+See the [roadmap](docs/AET-Development-Roadmap.md) for scope and further work. Run `python -m unittest discover -s tests -v` to check AET itself.
 
-```sh
-python -m unittest discover -s tests -v
-```
-
-## Foundation documents
+## Documentation
 
 | Area | Document |
 | --- | --- |
@@ -51,7 +74,6 @@ python -m unittest discover -s tests -v
 | Framework extension boundary | [AET-Framework-Adapter-Contract.md](docs/AET-Framework-Adapter-Contract.md) |
 
 Start contributing with [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md).
-
 
 ## License and citation
 

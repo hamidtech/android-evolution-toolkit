@@ -11,7 +11,7 @@
 
 Before implementing an actionable item, create or reuse its GitHub Issue. The foundation belongs to [Issue #1](https://github.com/hamidtech/android-evolution-toolkit/issues/1). Runtime delivery is tracked across [Issue #3](https://github.com/hamidtech/android-evolution-toolkit/issues/3), [Issue #4](https://github.com/hamidtech/android-evolution-toolkit/issues/4) and [Issue #5](https://github.com/hamidtech/android-evolution-toolkit/issues/5).
 
-## Current implementation
+## Local workflows and extensions
 
 The local runtime covers project registration and an isolated workspace, Android source inventory, ADB profiles, local audit checks, evidence history, interactive HTML reports, loopback dashboard, a state-based Web Twin, test fixtures, instrumented test invocation, image comparison, parity, trace impact and benchmark intake. Issue creation, branch/worktree and draft PR operations have explicit apply controls. Apache-2.0 attribution and citation are configured.
 
