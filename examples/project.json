@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "id": "sample-android",
+  "source_root": "/path/to/android/checkout",
+  "workspace_mode": "local",
+  "adapter": "native-android",
+  "external_ai_enabled": false
+}

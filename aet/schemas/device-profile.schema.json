@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hamidtech.github.io/android-evolution-toolkit/contracts/1/device-profile.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "kind",
+    "form_factor",
+    "android_api",
+    "ram_mib",
+    "oem_skin",
+    "displays",
+    "configurations",
+    "sources",
+    "baseline_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$"
+    },
+    "kind": {
+      "enum": [
+        "physical",
+        "generic"
+      ]
+    },
+    "form_factor": {
+      "enum": [
+        "phone",
+        "tablet",
+        "foldable"
+      ]
+    },
+    "manufacturer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "android_api": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "ram_mib": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "oem_skin": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1
+    },
+    "displays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "orientation",
+          "posture",
+          "resolution_px",
+          "density_dpi",
+          "dimensions_dp",
+          "aspect_ratio",
+          "cutout"
+        ],
+        "properties": {
+          "orientation": {
+            "enum": [
+              "portrait",
+              "landscape"
+            ]
+          },
+          "posture": {
+            "enum": [
+              "flat",
+              "folded",
+              "unfolded"
+            ]
+          },
+          "resolution_px": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "width",
+              "height"
+            ],
+            "properties": {
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "density_dpi": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dimensions_dp": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "width",
+              "height"
+            ],
+            "properties": {
+              "width": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "height": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "aspect_ratio": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "width",
+              "height"
+            ],
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          },
+          "cutout": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "none",
+                  "present",
+                  "unknown"
+                ]
+              },
+              "insets_px": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "left",
+                  "top",
+                  "right",
+                  "bottom"
+                ],
+                "properties": {
+                  "left": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "top": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "right": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "bottom": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    },
+    "configurations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "font_scale",
+          "accessibility"
+        ],
+        "properties": {
+          "font_scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "accessibility": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "screen_reader",
+                "high_contrast",
+                "reduced_motion",
+                "large_display"
+              ]
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "reference",
+          "status",
+          "observed_at"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "manufacturer",
+              "android_docs",
+              "adb",
+              "manual",
+              "synthetic"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "verified",
+              "unverified",
+              "synthetic"
+            ]
+          },
+          "observed_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": false
+    },
+    "baseline_status": {
+      "enum": [
+        "candidate",
+        "approved"
+      ]
+    },
+    "approval_reference": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "physical"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "manufacturer",
+          "model"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "baseline_status": {
+            "const": "approved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "approval_reference"
+        ],
+        "properties": {
+          "sources": {
+            "contains": {
+              "properties": {
+                "status": {
+                  "const": "verified"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

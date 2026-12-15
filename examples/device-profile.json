@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "id": "synthetic-compact-phone",
+  "kind": "generic",
+  "form_factor": "phone",
+  "android_api": null,
+  "ram_mib": null,
+  "oem_skin": null,
+  "baseline_status": "candidate",
+  "sources": [
+    {
+      "type": "synthetic",
+      "reference": "Schema demonstration only",
+      "status": "synthetic",
+      "observed_at": "2026-12-15T00:00:00Z"
+    }
+  ],
+  "displays": [
+    {
+      "orientation": "portrait",
+      "posture": "flat",
+      "resolution_px": {"width": 720, "height": 1280},
+      "density_dpi": 320,
+      "dimensions_dp": {"width": 360, "height": 640},
+      "aspect_ratio": {"width": 9, "height": 16},
+      "cutout": {"status": "unknown"}
+    }
+  ],
+  "configurations": [
+    {"font_scale": 1.0, "accessibility": []},
+    {"font_scale": 1.5, "accessibility": ["screen_reader"]}
+  ]
+}
