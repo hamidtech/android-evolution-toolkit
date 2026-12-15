@@ -45,6 +45,40 @@ Use `--workspace PATH` on first registration to place that project's files elsew
 
 These examples use `aet` for brevity. Use the executable path from the install steps when the virtual environment is inactive.
 
+## Prompt for Codex, Claude Code, and other coding agents
+
+Open your Android project in a terminal-enabled coding agent and paste the prompt below. If you use a separate checkout, replace `<ANDROID_PROJECT_PATH>` with its path. An agent that only has access to GitHub can read the guide, but needs a local checkout and shell to run the audit.
+
+```text
+Use Android Evolution Toolkit (AET) to run a read-only audit of my existing
+Android project.
+
+AET README: https://github.com/hamidtech/android-evolution-toolkit#readme
+Android checkout: <ANDROID_PROJECT_PATH, or the current Android checkout>
+
+1. Read the AET README and the target project's repository instructions.
+   Confirm the checkout path. Use the current directory only if it is the
+   Android project root. If the path is unclear, ask me to identify it.
+2. Use an existing AET installation or install it from its own checkout
+   in a separate Python 3.11+ virtual environment using the README. Keep
+   the AET checkout, registry, and generated artifacts outside the Android
+   source tree.
+3. Reuse the existing AET project ID if it maps to this checkout. Otherwise
+   choose an unused lowercase ID and run `aet register PROJECT_ID PATH`.
+   Run `aet inventory PROJECT_ID` and `aet audit PROJECT_ID`. Use the audit's
+   actual run ID for `aet verify-run PROJECT_ID RUN_ID` and read the audit
+   report and evidence from the registered workspace.
+4. Return the project ID, run ID, source commit or checkout state, report
+   paths, the highest-priority findings with file or artifact references,
+   and checks that were Not Measured. Separate static observations from
+   confirmed runtime behavior. Propose next steps for review.
+
+Keep this pass local. Work against the Android checkout read-only. Leave
+builds, device runs, GitHub writes, and transfers to external services for
+a separately authorized task. If you lack local access or a command fails,
+report the specific blocker and distinguish it from the audit results.
+```
+
 ## Optional workflows
 
 | Goal | How to start |
