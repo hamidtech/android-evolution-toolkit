@@ -1,3 +1,7 @@
 # Skills
 
-Place reusable, versioned workflows here using the [skill template](../templates/skill.md). Skills declare inputs, permissions, adapter capabilities and evidence contracts. The approved foundation defines their contract.
+- [Inspect an Android project](inspect-android/SKILL.md)
+- [Run and verify an audit](audit-project/SKILL.md)
+- [Review Web Twin behavior](review-twin/SKILL.md)
+
+Use the [skill template](../templates/skill.md) for additional reusable workflows.

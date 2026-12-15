@@ -162,7 +162,6 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "repository",
         "status"
       ],
       "properties": {
@@ -193,6 +192,7 @@
           },
           "then": {
             "required": [
+              "repository",
               "number"
             ]
           }

@@ -5,7 +5,7 @@
 | Source checkout | Read-only inspection of the selected root | Explicit worktree grant for write operations, with an existing Issue and reviewed plan |
 | Gradle and platform tooling | No commands run during discovery | Approve exact executable and command intent. Run untrusted build logic in an isolated environment with restricted secrets, writes and egress |
 | Local workspace | Store private artifacts outside the AET and application repositories | Canonical path checks and project ownership at every artifact access |
-| Browser dashboard | Proposed loopback service and local report viewing | Enforce loopback bind, expected Host and Origin, per-session authorization for mutations, and same-origin state-changing requests. Escape evidence and apply a restrictive content security policy |
+| Browser dashboard | Read-only loopback service and local report viewing | Enforce loopback bind, expected Host and Origin, per-session authorization for mutations, and same-origin state-changing requests. Escape evidence and apply a restrictive content security policy |
 | GitHub | Local-only by default | Exact repository and Issue/branch/commit/PR action authorized. Review visible data and verify scope before export |
 | Optional AI | Disabled | Explicit allowlist for provider, purpose, path/data class, recipients, limits and retention |
 | Device | Device access disabled during discovery | Selected authorized ADB serial and approved activity. Avoid collecting messages, contacts or accounts |

@@ -2,18 +2,18 @@
 
 The core selects adapters by stable ID and checks the declared contract version and capabilities. Each adapter owns framework conventions, command construction, evidence decoding and mapping of framework-specific failures to core outcomes. Unknown capabilities return an explicit unsupported outcome.
 
-| Capability | Input | Output | Status in foundation |
+| Capability | Input | Output | Current status |
 | --- | --- | --- | --- |
 | `discover(root)` | Resolved local checkout | Versioned `Discovery` with relative path observations, confidence and warnings | Native Android conventional discovery implemented |
-| `inventory(project, grants)` | Discovered project, allowed probes, execution context | Modules, build variants, screens, resource links, toolkit markers and evidence | Planned |
+| `inventory(project, grants)` | Discovered project, allowed probes, execution context | Modules, build variants, screens, resource links, toolkit markers and evidence | Conventional source inventory implemented. Build variants and screen graph planned |
 | `prerequisites(project, task)` | Project and capability request | Tool versions, availability and missing prerequisites | Planned |
 | `plan_execution(task, target)` | Versioned scenario, variant, device reference, grants and timeout | Tool plan with executable, argument array, working directory and data scope | Planned |
-| `execute(plan, grants)` | Authorized plan and artifact sink | Outcome, exit/truncation status and evidence references | Planned |
+| `execute(plan, grants)` | Authorized plan and artifact sink | Outcome, exit/truncation status and evidence references | Selected ADB instrumentation with bounded execution implemented |
 | `map_native_change(approved_spec)` | Requirements, tokens, components, acceptance criteria and worktree scope | Native implementation plan, mapped files and verification tasks | Planned |
 
 The [Python contracts](../aet/contracts.py) define the current `DiscoveryAdapter` signature and discovery data. Later capabilities return typed envelopes with observed time, run ID, artifact references, warnings and stable error codes for unsupported, invalid input, unauthorized, timeout, failed dependency or partial collection. Adapters must neither change Git refs nor transmit data directly. Core grants and the integration ports mediate those operations. Discovery works offline and avoids invoking tools.
 
-A Native Android inventory distinguishes build scripts, Java/Kotlin sources, Compose evidence, XML resources and hybrid screens in Kotlin/Java projects. A planned adapter compatibility suite includes minimal Kotlin+Compose, Kotlin+XML, Java+XML, mixed Java+Kotlin, and invalid/unsupported projects. Framework-specific fields stay in versioned extensions. Flutter and React Native can advertise supported capabilities independently and use the same conformance tests.
+A Native Android inventory distinguishes build scripts, Java/Kotlin sources, Compose evidence, XML resources and hybrid screens in Kotlin/Java projects. Adapter compatibility coverage should include minimal Kotlin+Compose, Kotlin+XML, Java+XML, mixed Java+Kotlin, and invalid/unsupported projects. Framework-specific fields stay in versioned extensions. Flutter and React Native can advertise supported capabilities independently and use the same conformance tests.
 
 ## Web Twin handoff
 

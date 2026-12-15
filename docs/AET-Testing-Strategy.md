@@ -4,7 +4,7 @@
 python -m unittest discover -s tests -v
 ```
 
-The foundation exercises CLI discovery, read-only behavior, symlink handling, schema meta-validation, device profile validation through local references and error outcomes. Test inputs are synthetic. The current command requires Python and `jsonschema`.
+The current suite exercises CLI discovery, workspace isolation, source inventory, static and attested audits, history integrity, local HTTP routing, device profiles, Web Twin behavior, deterministic fixtures, PNG diffs, trace impact, worktree commits and the provider preview. Test inputs are synthetic. Live Android devices, GitHub apply operations and provider requests require separate authorized environments.
 
 | Layer | Planned evidence | Acceptance |
 | --- | --- | --- |

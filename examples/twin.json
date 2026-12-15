@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "id": "synthetic-twin",
+  "approval_reference": "example-only",
+  "title": "Android sample flow",
+  "initial_state": "start",
+  "tokens": {"accent": "#145e52", "radius_dp": 12},
+  "requirements": ["REQ-sample-navigation"],
+  "components": ["sample-screen"],
+  "acceptance_criteria": ["Opening details changes the visible heading to Details."],
+  "states": [
+    {"id": "start", "title": "Welcome", "body": "Open the sample details.",
+     "actions": [{"id": "open", "label": "Open details", "target": "details"}]},
+    {"id": "details", "title": "Details", "body": "This state belongs to the example flow.",
+     "actions": [{"id": "back", "label": "Go back", "target": "start"}]}
+  ]
+}

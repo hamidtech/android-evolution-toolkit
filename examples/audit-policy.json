@@ -1,0 +1,11 @@
+{
+  "minimum_coverage": 0.75,
+  "weights": {
+    "functional": 3,
+    "accessibility": 2,
+    "security": 2,
+    "device": 2,
+    "regression": 2,
+    "performance": 1
+  }
+}

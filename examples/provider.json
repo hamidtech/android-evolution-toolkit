@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://provider.example/v1/chat/completions",
+  "allowed_host": "provider.example",
+  "model": "replace-with-approved-model",
+  "key_env": "AET_PROVIDER_KEY",
+  "max_output_tokens": 512
+}

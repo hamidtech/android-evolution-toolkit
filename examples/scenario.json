@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "id": "open-details",
+  "component_ids": ["sample-screen"],
+  "given": [],
+  "steps": ["open"],
+  "assertions": ["state:details", "title:Details"]
+}

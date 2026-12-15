@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite Android Evolution Toolkit when referencing this project."
+type: software
+title: Android Evolution Toolkit
+authors:
+  - given-names: Hamid
+    family-names: Jamali
+repository-code: https://github.com/hamidtech/android-evolution-toolkit
+url: https://github.com/hamidtech/android-evolution-toolkit
+license: Apache-2.0

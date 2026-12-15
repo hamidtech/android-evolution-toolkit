@@ -21,7 +21,7 @@ The CLI and core compile independently of Android SDK tooling. The Native Androi
 
 ## Module contracts
 
-The registry assigns a workspace and project ID. The coordinator supplies project scope, read/write grants, time budget and run ID to each interface below. Artifacts are versioned. The names below define planned application ports. The foundation implements the limited discovery adapter and structural schema validation described in the technical specifications.
+The registry assigns a workspace and project ID. The coordinator supplies project scope, read/write grants, time budget and run ID to each interface below. Artifacts are versioned. The names below define planned application ports. The [technical specifications](AET-Technical-Specifications.md) and [roadmap](AET-Development-Roadmap.md) describe the implemented local workflow and the remaining extension points.
 
 | Module and responsibility | Interface, input and output | Dependencies | Failure handling | Acceptance test |
 | --- | --- | --- | --- | --- |
